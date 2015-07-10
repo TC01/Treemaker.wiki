@@ -7,3 +7,12 @@ If you'd like to clone a copy of the documentation for offline browsing, please 
 ```
 git clone https://github.com/TC01/Treemaker.wiki.git
 ```
+
+If you're just looking for a slightly more in-depth version of how to get started, I
+would recommend reading the documents in the following order:
+
+1. [Writing Plugins](Writing-Plugins)
+2. [Job Splitting](Job-Splitting)
+3. [Creating Config Files](Configuration-Files)
+
+(TODO as more documentation is written).
