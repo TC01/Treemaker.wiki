@@ -9,10 +9,8 @@ git clone https://github.com/TC01/Treemaker.wiki.git
 ```
 
 If you're just looking for a slightly more in-depth version of how to get started, I
-would recommend reading the documents in the following order:
+would recommend reading the three documents below:
 
 1. [Writing Plugins](Writing-Plugins)
 2. [Job Splitting](Job-Splitting)
 3. [Creating Config Files](Configuration-Files)
-
-(TODO as more documentation is written).
