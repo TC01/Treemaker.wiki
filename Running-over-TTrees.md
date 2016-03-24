@@ -45,3 +45,36 @@ or "Ntuple" and ```SOURCE_TREE``` is the name of the source tree to process
 as described above.
 
 ## Writing Tree Plugins
+
+Plugins intended to run on Trees instead of Ntuples differ in two important
+aspects:
+
+* They declare ```input_type = "Tree"``` instead of ```input_type = "Ntuple"```
+(the ```input_type``` variable defaults to "Ntuple" if not present), to
+tell Treemaker that these plugins should only be allowed to run when Treemaker
+is running in tree mode.
+
+* The structure of the ```labels``` (also known as "leaves" in tree mode)
+structure is different.
+
+Unlike a ntuple's labels dictionary, which is a two-dimensional structure containing
+a complete map of the ntuple's entries, the leaves dictionary is a one-dimensional
+structure. Keys into ```leaves``` are the name of a branch of the input tree.
+The value associated with these keys are the entries in the tree-- usually (if not
+always) an array. Take a look at the following example code:
+
+```
+	numAK8s = leaves['jetAK8_size']
+	tagJet = -1
+	for i in range(min(numAK8s, 4)):		
+		if leaves['jetAK8_prunedMass'][i] > 50 and leaves['jetAK8_Pt'][i] > 200 and math.fabs(leaves['jetAK8_Eta'][0]) < 2.1:
+			tagJet = i
+	if tagJet != -1:
+		variables['tagJetPt'][0] = leaves['jetAK8_Pt'][tagJet]
+```
+
+This block of code (taken from the "zprime_tagjet.py" example plugin)
+reads a variable from the source tree (that is *not* an array).
+In this case, the variable is the number of AK8 jets. A for loop figures out
+which jet index should be tagged, and then copies the Pt of that jet from the
+source tree over to the new tree.
