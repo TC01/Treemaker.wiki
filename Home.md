@@ -14,3 +14,9 @@ would recommend reading the three documents below:
 1. [Writing Plugins](Writing-Plugins)
 2. [Job Splitting](Job-Splitting)
 3. [Creating Config Files](Configuration-Files)
+
+The following articles document slightly more advanced uses of Treemaker, specifically
+how to run over more than just a single directory of ntuples.
+
+1. [Running over TTrees](Running-over-TTrees)
+2. [Running via xRootD and DAS](Running-via-xRootD-and-DAS)
