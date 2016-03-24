@@ -40,6 +40,9 @@ def createCuts(cutDict):
     cutDict['example'] = cuts.Cut('example', 'This is some example cut description').
     return cutDict
 
+def drop(event, variables, cutArray, leaves, isData):
+    # Don't drop any events; but if we wanted to, we could exclude some from ever being filled.
+    return False
 ```
 
 Here, ```variables```, ```cutDict```,  and ```labels``` are all dictionaries.
@@ -154,3 +157,10 @@ except KeyError:
 It is recommended that you consider wrapping uses of the ```parameters``` dictionary in a
 try/except block, as there is no guarantee the parameter will appear in a config
 file.
+
+## Drop Function
+
+New in Treemaker v1.1 is the ```drop``` function. It takes the same arguments as the
+```analyze``` function and is called immediately after. If a single plugin's ```drop```
+returns True, instead of False, Treemaker will *not* fill the output tree with the
+current event and instead move onto the next event.
