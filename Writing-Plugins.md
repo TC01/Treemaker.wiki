@@ -26,30 +26,37 @@ def setup(variables, isData):
     variables['varname'] = array.array('f', [-1.0])
     return variables
 
-def analyze(event, variables, labels, isData):
+def analyze(event, variables, labels, isData, cutDict):
     handle = labels['module']['label']
     product = handle.product()
     # Product is likely a vector, so some more processing should happen here.
     variables['varname'][0] = product[0]
-    return variables
-
-def reset(variables):
-    variables['varname'][0] = -1.0
-    return variables
+    return variables, cutDict
 
 def createCuts(cutDict):
     cutDict['example'] = cuts.Cut('example', 'This is some example cut description').
     return cutDict
 
-def makeCuts(event, variables, cutDict, labels, isData):
-    # This will always pass the cut, obviously we'd really do something
-    # more interesting with the variables and labels dictionaries.
-    cutDict['example'].passed = 1
-    return cutDict
-
 ```
 
 Here, ```variables```, ```cutDict```,  and ```labels``` are all dictionaries.
+
+### The reset function
+
+In Treemaker versions up to v1.1, you needed to manually reset your variables
+back to the state you wanted them in using the ```reset``` function:
+
+```
+def reset(variables):
+    variables['varname'][0] = -1.0
+    return variables
+```
+
+In Treemaker v1.2 and up, this is no longer necessary. Variables get
+automatically reset back to their value at creation (in ```setup```)
+after each event is read. This has been made a deprecation warning. Note
+though that you may want to run some extra cleanup code, so the reset
+function will still be called and executed if it exists.
 
 ## Labels
 
