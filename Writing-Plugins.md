@@ -22,6 +22,9 @@ from Treemaker.Treemaker import cuts
 # This dictionary is filled by the config file.
 parameters = {}
 
+# The input type; defaults to Ntuple if absent.
+input_type = "Ntuple"
+
 def setup(variables, isData):
     variables['varname'] = array.array('f', [-1.0])
     return variables
