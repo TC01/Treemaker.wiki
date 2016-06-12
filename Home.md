@@ -20,3 +20,5 @@ how to run over more than just a single directory of ntuples.
 
 1. [Running over TTrees](Running-over-TTrees)
 2. [Running via xRootD and DAS](Running-via-xRootD-and-DAS)
+
+If you are looking for documentation on Splitter, the light-weight version of Treemaker, consult the article [Using Splitter](Using-Splitter). Note that you are expected to be familiar with most of the above documentation before reading this one.
